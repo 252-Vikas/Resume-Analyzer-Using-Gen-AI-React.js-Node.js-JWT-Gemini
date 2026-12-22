@@ -2,7 +2,7 @@ import axios from "axios"
 
 
 const api = axios.create({
-    baseURL: "https://resume-analyzer-using-gen-ai-react-js.onrender.com",
+    baseURL: "https://resume-analyzer-using-gen-ai-react-js-0qqh.onrender.com",
     withCredentials: true
 })
 

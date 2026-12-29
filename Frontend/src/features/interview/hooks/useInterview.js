@@ -90,4 +90,4 @@ export const useInterview = () => {
 
     return { loading, report, reports, generateReport, getReportById, getReports, getResumePdf }
 
-}
+}  

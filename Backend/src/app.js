@@ -7,7 +7,7 @@ const app = express();
 
 const allowedOrigins = [
     "http://localhost:5173",
-    
+    "https://resume-analyzer-using-gen-ai-react-js-node-js-jwt-1efq8gefx.vercel.app"
 ];
 
 app.use(cors({
@@ -16,7 +16,7 @@ app.use(cors({
             return callback(null, true);
         }
 
-        return callback(new Error("CORS origin not allowed: " + origin));
+        return callback(new Error("CORS blocked origin: " + origin));
     },
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
@@ -24,10 +24,24 @@ app.use(cors({
 }));
 
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
-// Register routes after CORS
+// Register API routes here.
+// Use your actual route file paths and exports.
+
+// Example:
+// const authRouter = require("./routes/auth.routes");
 // app.use("/api/auth", authRouter);
+
+// const interviewRouter = require("./routes/interview.routes");
 // app.use("/api/interview", interviewRouter);
+
+app.get("/", (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "Resume Analyzer API is running"
+    });
+});
 
 module.exports = app;

@@ -10,30 +10,27 @@ const allowedOrigins = [
   "https://resume-analyzer-using-gen-ai-react-gamma.vercel.app",
 ];
 
-const corsOptions = {
-  origin: function (origin, callback) {
-    // Allow requests without an Origin header (e.g. server-to-server).
-    if (!origin || allowedOrigins.includes(origin)) {
-      return callback(null, true);
-    }
-
-    return callback(new Error("Not allowed by CORS"));
-  },
+app.use(cors({
+  origin: allowedOrigins,
   credentials: true,
-  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-  allowedHeaders: ["Content-Type", "Authorization"],
-};
-
- // CORS must be registered before routes and other middleware.
-app.use(cors(corsOptions));
+}));
 
 app.use(express.json());
 app.use(cookieParser());
 
-// Routes
+// Backend home route
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "Resume Analyzer Backend is running successfully!",
+  });
+});
+
+// Import routes
 const authRouter = require("./routes/auth.routes");
 const interviewRouter = require("./routes/interview.routes");
 
+// Register routes
 app.use("/api/auth", authRouter);
 app.use("/api/interview", interviewRouter);
 

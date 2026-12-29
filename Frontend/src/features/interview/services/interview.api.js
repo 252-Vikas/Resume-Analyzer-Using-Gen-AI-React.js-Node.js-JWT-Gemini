@@ -2,7 +2,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "https://resume-analyzer-using-gen-ai-react-js-node-js-jwt-i9zcgzukk.vercel.app",
+  baseURL: "https://resume-analyzer-using-gen-ai-react.vercel.app/",
   withCredentials: true,
 });
 

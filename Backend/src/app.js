@@ -1,37 +1,34 @@
 
 const express = require("express");
-const cookieParser = require("cookie-parser");
 const cors = require("cors");
+const cookieParser = require("cookie-parser");
 
 const app = express();
 
 const allowedOrigins = [
-  "http://localhost:5173",
-  "https://resume-analyzer-using-gen-ai-react-beta.vercel.app",
+    "http://localhost:5173",
+    "https://resume-analyzer-using-gen-ai-react-kohl.vercel.app",
+    "https://resume-analyzer-using-gen-ai-react-js-node-js-jwt-5rlqad0qo.vercel.app"
 ];
 
 app.use(cors({
-  origin: allowedOrigins,
-  credentials: true,
+    origin: function (origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+
+        return callback(new Error("CORS origin not allowed: " + origin));
+    },
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
 }));
 
 app.use(express.json());
 app.use(cookieParser());
 
-// Backend home route
-app.get("/", (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: "Resume Analyzer Backend is running successfully!",
-  });
-});
-
-// Import routes
-const authRouter = require("./routes/auth.routes");
-const interviewRouter = require("./routes/interview.routes");
-
-// Register routes
-app.use("/api/auth", authRouter);
-app.use("/api/interview", interviewRouter);
+// Register routes after CORS
+// app.use("/api/auth", authRouter);
+// app.use("/api/interview", interviewRouter);
 
 module.exports = app;

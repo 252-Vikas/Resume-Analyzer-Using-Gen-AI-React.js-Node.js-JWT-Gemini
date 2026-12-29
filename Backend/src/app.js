@@ -7,7 +7,7 @@ const app = express();
 
 const allowedOrigins = [
   "http://localhost:5173",
-  "https://resume-analyzer-using-gen-ai-react-gamma.vercel.app",
+  "https://resume-analyzer-using-gen-ai-react-beta.vercel.app",
 ];
 
 app.use(cors({

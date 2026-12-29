@@ -32,10 +32,10 @@ app.use(cookieParser());
 // IMPORTANT: Register your actual API routes here.
 // Uncomment and adjust paths according to your project structure.
 
-// const authRouter = require("./routes/auth.routes");
+const authRouter = require("./routes/auth.routes");
 // app.use("/api/auth", authRouter);
 
-// const interviewRouter = require("./routes/interview.routes");
+const interviewRouter = require("./routes/interview.routes");
 // app.use("/api/interview", interviewRouter);
 
 app.get("/", (req, res) => {

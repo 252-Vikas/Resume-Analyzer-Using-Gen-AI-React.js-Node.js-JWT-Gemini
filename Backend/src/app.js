@@ -5,11 +5,11 @@ const cookieParser = require("cookie-parser");
 
 const app = express();
 
+// IMPORTANT: Put your actual FRONTEND URL here.
+// Do not use the backend URL unless both are genuinely the same origin.
 const allowedOrigins = [
     "http://localhost:5173",
-   // "https://resume-analyzer-using-gen-ai-react-js-node-js-jwt-1efq8gefx.vercel.app",
-   // "https://resume-analyzer-using-gen-ai-react-zeta.vercel.app/"
-   "https://resume-analyzer-using-gen-ai-react.vercel.app/"
+    "https://resume-analyzer-using-gen-ai-react-zeta.vercel.app"
 ];
 
 app.use(cors({
@@ -29,10 +29,9 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
-// Register API routes here.
-// Use your actual route file paths and exports.
+// IMPORTANT: Register your actual API routes here.
+// Uncomment and adjust paths according to your project structure.
 
-// Example:
 // const authRouter = require("./routes/auth.routes");
 // app.use("/api/auth", authRouter);
 

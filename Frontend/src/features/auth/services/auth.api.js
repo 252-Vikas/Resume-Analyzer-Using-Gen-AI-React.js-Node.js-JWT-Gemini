@@ -1,12 +1,12 @@
 import axios from "axios"
 
 
-//const api = axios.create({
-  //  baseURL: "http://localhost:3000",
-    //withCredentials: true
-//})
+const api = axios.create({
+   baseURL: "https://resume-analyzer-using-gen-ai-react-js-node-js-jwt-i9zcgzukk.vercel.app/",
+    withCredentials: true
+})
 
-const API = import.meta.env.VITE_API_URL;
+//const API = import.meta.env.VITE_API_URL;
 
 export async function register({ username, email, password }) {
 

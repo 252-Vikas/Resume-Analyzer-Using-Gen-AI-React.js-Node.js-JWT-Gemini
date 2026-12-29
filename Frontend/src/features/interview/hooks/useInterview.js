@@ -35,6 +35,7 @@ export const useInterview = () => {
         let response = null
         try {
             response = await getInterviewReportById(interviewId)
+            
             setReport(response.interviewReport)
         } catch (error) {
             console.log(error)
@@ -63,9 +64,10 @@ export const useInterview = () => {
         setLoading(true)
         let response = null
         try {
-            response = await generateResumePdf({ interviewReportId })
+           response = await generateResumePdf({ interviewReportId })
+            
             const url = window.URL.createObjectURL(new Blob([ response ], { type: "application/pdf" }))
-            const link = document.createElement("a")
+           const link = document.createElement("a")
             link.href = url
             link.setAttribute("download", `resume_${interviewReportId}.pdf`)
             document.body.appendChild(link)
